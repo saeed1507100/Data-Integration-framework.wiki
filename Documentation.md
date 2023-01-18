@@ -1,1 +1,1 @@
-* [https://hevodata.com/learn/spark-postgresql/](Spark Connect with SQL)
+* [https://hevodata.com/learn/spark-postgresql/](Spark - Postgres)
