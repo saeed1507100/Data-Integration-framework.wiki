@@ -1,1 +1,1 @@
-* [https://hevodata.com/learn/spark-postgresql/](Spark - Postgres)
+* [Spark - PostgreSQL](https://hevodata.com/learn/spark-postgresql/)
