@@ -85,4 +85,25 @@ If pip command is not found, install pip following the instructions [here](https
   
 ## Run the following code to test the connection using pyspark
 
+        from pyspark.sql import SparkSession
+        import traceback
+
+
+        try:
+            # Create SparkSession
+            spark = SparkSession.builder \
+                       .appName('Spark_jdbc_connect') \
+                       .getOrCreate()
+
+            # Read table using jdbc()
+            dataframe_postgresql = spark.read.format("jdbc") \
+            .option("url","jdbc:postgresql://db.evzquwutdsfcxeaeenqm.supabase.co:5432/postgres?user=postgres&password=DataIntegrationFramework") \
+            .option("dbtable","test_table") \
+            .option("driver", "org.postgresql.Driver") \
+            .load()
+
+            dataframe_postgresql.show()
+        except Exception as e:
+            traceback.print_exc()
+
 <img width="1106" alt="image" src="https://user-images.githubusercontent.com/31307300/213999145-508e6514-9f03-40df-aaad-c2ff08f4b03b.png">
