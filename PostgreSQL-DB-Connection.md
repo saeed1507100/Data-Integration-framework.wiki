@@ -28,6 +28,32 @@
         
 * Run the following code to test connection.
 
+        import sqlalchemy
+
+        db_password = "DataIntegrationFramework"
+        db_reference_id = "evzquwutdsfcxeaeenqm"
+        db_url = f'postgresql://postgres:{db_password}@db.{db_reference_id}.supabase.co:5432/postgres'
+        print(db_url)
+        engine = sqlalchemy.create_engine(db_url)
+        metadata = sqlalchemy.MetaData(bind=None)
+
+        table = sqlalchemy.Table(
+            'test_table', 
+            metadata, 
+            autoload=True, 
+            autoload_with=engine
+        )
+
+        stmt = sqlalchemy.select([
+            table.columns.id,
+            table.columns.name
+        ])
+
+        connection = engine.connect()
+        results = connection.execute(stmt).fetchall()
+        results
+
+
 ![image](https://user-images.githubusercontent.com/31307300/213998808-0e6d7a70-df7a-4bfd-8d2c-b078a550769b.png)
 
 
