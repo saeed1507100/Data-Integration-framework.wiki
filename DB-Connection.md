@@ -1,3 +1,8 @@
+# Introduction
+You can connect to data using various tools and packages. For example, 
+1. URL Connection
+2. JDBC Connection
+
 # Connect with Supabase DB with SQL alchemy
 
 ## Create a Supabase DB
