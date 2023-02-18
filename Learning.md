@@ -1,1 +1,1 @@
-* [DB Connection](https://github.com/saeed1507100/Data-Integration-framework/wiki/DB-Connection)
+* [DB Connection: PostgreSQL(Supabase) with python](https://github.com/saeed1507100/Data-Integration-framework/wiki/DB-Connection)
