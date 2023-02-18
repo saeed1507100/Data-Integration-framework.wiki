@@ -35,8 +35,8 @@ You can connect to data using various tools and packages. For example,
 
         import sqlalchemy
 
-        db_password = "DataIntegrationFramework"
-        db_reference_id = "evzquwutdsfcxeaeenqm"
+        db_password = "YourPassword"
+        db_reference_id = "YourReferenceID"
         db_url = f'postgresql://postgres:{db_password}@db.{db_reference_id}.supabase.co:5432/postgres'
         print(db_url)
         engine = sqlalchemy.create_engine(db_url)
@@ -128,7 +128,7 @@ If pip command is not found, install pip following the instructions [here](https
 
             # Read table using jdbc()
             dataframe_postgresql = spark.read.format("jdbc") \
-            .option("url","jdbc:postgresql://db.evzquwutdsfcxeaeenqm.supabase.co:5432/postgres?user=postgres&password=DataIntegrationFramework") \
+            .option("url","jdbc:postgresql://db.YourReferenceID.supabase.co:5432/postgres?user=postgres&password=YourPassword") \
             .option("dbtable","test_table") \
             .option("driver", "org.postgresql.Driver") \
             .load()
