@@ -46,12 +46,12 @@ commit;
 
 * install psycopg2
 
-```
+```sh
 pip install psycopg2-binary --user
 ```
 * Connect with Database with the following code and test connection.
 
-```
+```python
 import psycopg2
 
 connection = psycopg2.connect(
