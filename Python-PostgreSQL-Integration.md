@@ -40,6 +40,8 @@ commit;
     
 * We will get all the necessary information about the database in the **settings**. (E.g. Reference ID, username, password, db name, port, connection string etc.) 
 
+# Connecting to Data using Python
+
 ## 1. **psycopg2** (Python PostgreSQL Database adapter)
 
 ### Steps:
@@ -74,49 +76,90 @@ print(data)
 [(1, 'Saeed')]
 ```
 
+* We can also insert some data in the database using the connection.
+
+```python
+insert_query = "insert into test_table (id, name) values (%s,%s)"
+cursor.execute(insert_query, (2, 'Khan'))
+connection.commit()
+
+cursor.execute('select * from test_table')
+data = cursor.fetchall()
+print(data)
+```
+
+**Output:**
+
+```
+[(1, 'Saeed'), (2, 'Khan')]
+```
 
 ## 2. * **SQLAlchemy** (Python SQL toolkit)
 
+### Steps:
 * install sqlalchemy 
 
 ```
 pip install SQLAlchemy
 ```
 
+* Run the following code to test connection & extract data with SQLAlchemy.
+
+```python
+import sqlalchemy
+
+db_password = "Your Supabase db Password"
+db_reference_id = "Your Supabase reference id"
+
+db_url = f'postgresql://postgres:{db_password}@db.{db_reference_id}.supabase.co:5432/postgres'
+engine = sqlalchemy.create_engine(db_url)
+metadata = sqlalchemy.MetaData(bind=None)
+
+table = sqlalchemy.Table(
+    'test_table', 
+    metadata, 
+    autoload=True, 
+    autoload_with=engine
+)
+
+stmt = sqlalchemy.select([
+    table.columns.id,
+    table.columns.name
+])
+
+connection = engine.connect()
+results = connection.execute(stmt).fetchall()
+print(results)
+```
+
+**Output:**
+```
+[(1, 'Saeed'), (2, 'Khan')]
+```
+
+* To load data into DB using SQLAlchemy we can execute the following example code.
+
+```python
+insert_stmt = table.insert().values(id=3, name='Anwar')
+connection.execute(stmt)
+
+print(connection.execute(stmt).fetchall())
+```
+
+**Output:**
+```
+[(1, 'Saeed'), (2, 'Khan'), (3, 'Anwar')]
+```
+
+## **Pyspark** (Python API for Spark)
+
 * install pyspark
 
 ```
 pip install pyspark
 ```
-
-If pip command is not found, install pip following the instructions [here](https://packaging.python.org/en/latest/tutorials/installing-packages/).
         
-* Run the following code to test connection.
 
-        import sqlalchemy
-
-        db_password = "YourPassword"
-        db_reference_id = "YourReferenceID"
-        db_url = f'postgresql://postgres:{db_password}@db.{db_reference_id}.supabase.co:5432/postgres'
-        print(db_url)
-        engine = sqlalchemy.create_engine(db_url)
-        metadata = sqlalchemy.MetaData(bind=None)
-
-        table = sqlalchemy.Table(
-            'test_table', 
-            metadata, 
-            autoload=True, 
-            autoload_with=engine
-        )
-
-        stmt = sqlalchemy.select([
-            table.columns.id,
-            table.columns.name
-        ])
-
-        connection = engine.connect()
-        results = connection.execute(stmt).fetchall()
-        results
 
 
 ![image](https://user-images.githubusercontent.com/31307300/213998808-0e6d7a70-df7a-4bfd-8d2c-b078a550769b.png)
