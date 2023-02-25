@@ -94,7 +94,7 @@ print(data)
 [(1, 'Saeed'), (2, 'Khan')]
 ```
 
-## 2. * **SQLAlchemy** (Python SQL toolkit)
+## 2. **SQLAlchemy** (Python SQL toolkit)
 
 ### Steps:
 * install sqlalchemy 
@@ -153,42 +153,25 @@ print(connection.execute(stmt).fetchall())
 
 ## **Pyspark** (Python API for Spark)
 
-* install pyspark
+### Steps:
+
+#### install pyspark
 
 ```
 pip install pyspark
-```
-        
+```        
 
-
-
-![image](https://user-images.githubusercontent.com/31307300/213998808-0e6d7a70-df7a-4bfd-8d2c-b078a550769b.png)
-
-
-# Now Access the data with Spark
-
-
-## Get the JDBC URL for supabase DB
-* Go to [Supabase](https://app.supabase.com/)
-* Go to your created project
-* Go to Project Settings > Database > Connection String
-* Select the JDBC connection string and save
-
-
-
-        
-
-
-## Install Java
+#### Install Java
 * If you do not have java installed, install java from [here](https://www.oracle.com/java/technologies/downloads/)
 
-## Download JDBC Driver
-* Download PostgreSQL JDBC Driver (jar file) ftom [here](https://jdbc.postgresql.org/download/)
+#### Download JDBC Driver
+* Download PostgreSQL JDBC Driver (jar file) from [here](https://jdbc.postgresql.org/download/)
 
-## Add the driver to Spark classpath
-* Go to terminal. Execute the following command to start spark shell.
-       
-       % spark-shell
+#### Add the driver to Spark classpath
+* Go to terminal. Execute the following command to start **spark shell**.
+
+```       
+        % spark-shell
         Setting default log level to "WARN".
         To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
         Spark context Web UI available at http://192.168.0.102:4040
@@ -206,35 +189,54 @@ pip install pyspark
         Type :help for more information.
 
         scala> 
+```
         
 * Now add the path to the PostgreSQL JDBC driver jar file to spark Class path.
 
+```
         scala> :require /path/to/postgresql-42.5.1.jar
         Added '/path/to/postgresql-42.5.1.jar' to classpath.
         scala> import java.util.Properties
         import java.util.Properties
-  
-## Run the following code to test the connection using pyspark
+```
 
-        from pyspark.sql import SparkSession
-        import traceback
+#### Get the JDBC URL for supabase DB
+* Go to [Supabase](https://app.supabase.com/)
+* Go to your created project
+* Go to Project Settings > Database > Connection String
+* Select the JDBC connection string and save  
 
+#### Now connect with data using **Pyspark**
+Run the following code to test the connection using pyspark
 
-        try:
-            # Create SparkSession
-            spark = SparkSession.builder \
-                       .appName('Spark_jdbc_connect') \
-                       .getOrCreate()
+```python
+from pyspark.sql import SparkSession
+import traceback
 
-            # Read table using jdbc()
-            dataframe_postgresql = spark.read.format("jdbc") \
-            .option("url","jdbc:postgresql://db.YourReferenceID.supabase.co:5432/postgres?user=postgres&password=YourPassword") \
-            .option("dbtable","test_table") \
-            .option("driver", "org.postgresql.Driver") \
-            .load()
+jdbc_url = "JDBC Connection String from Supabase DB"
 
-            dataframe_postgresql.show()
-        except Exception as e:
-            traceback.print_exc()
+# Create SparkSession
+spark = SparkSession.builder \
+           .appName('spark_jdbc_connection_example') \
+           .getOrCreate()
 
-<img width="1106" alt="image" src="https://user-images.githubusercontent.com/31307300/213999145-508e6514-9f03-40df-aaad-c2ff08f4b03b.png">
+# Read table using jdbc()
+dataframe_postgresql = spark.read.format("jdbc") \
+.option("url",jdbc_url) \
+.option("dbtable","test_table") \
+.option("driver", "org.postgresql.Driver") \
+.load()
+
+# Show table data
+dataframe_postgresql.show()
+```
+
+***Output:***
+
+```
++---+-----+
+| id| name|
++---+-----+
+|  1|Saeed|
++---+-----+
+```
