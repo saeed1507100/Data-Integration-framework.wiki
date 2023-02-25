@@ -1,11 +1,11 @@
 # Introduction
 In Data Engineering first thing we need to do is connect and extract data from a data source. The data sources can be of many types, like:
 
-1. Relational Databases (E.g. Oracle, PostgreSQL, MySQL etc.)
-2. NoSQL Databases (E.g. MongoDB)
-3. Files (E.g. csv, parquet, avro, xls files)
-4. APIs 
-5. Web scraping
+1. **Relational Databases** (E.g. Oracle, PostgreSQL, MySQL etc.)
+2. **NoSQL Databases** (E.g. MongoDB)
+3. **Files** (E.g. csv, parquet, avro, xls files)
+4. **APIs** 
+5. **Web scraping**
 
 Let's work on integrating a PostgreSQL Database with python. You can connect to data using various tools and packages. We will explore some of the ways to connecting the data, like:
 
@@ -46,11 +46,13 @@ commit;
 
 ### Steps:
 
-* install psycopg2
+#### install psycopg2
+* Run the following command to install psycopg2
 
 ```sh
 pip install psycopg2-binary --user
 ```
+#### Read Data
 * Connect with Database with the following code and test connection.
 
 ```python
@@ -76,6 +78,7 @@ print(data)
 [(1, 'Saeed')]
 ```
 
+#### Write Data
 * We can also insert some data in the database using the connection.
 
 ```python
@@ -97,12 +100,14 @@ print(data)
 ## 2. **SQLAlchemy** (Python SQL toolkit)
 
 ### Steps:
-* install sqlalchemy 
+#### install sqlalchemy 
+* Run the following command in terminal to install sqlalchemy.
 
 ```
 pip install SQLAlchemy
 ```
 
+#### Read Data
 * Run the following code to test connection & extract data with SQLAlchemy.
 
 ```python
@@ -137,6 +142,7 @@ print(results)
 [(1, 'Saeed'), (2, 'Khan')]
 ```
 
+#### Write Data
 * To load data into DB using SQLAlchemy we can execute the following example code.
 
 ```python
@@ -155,7 +161,8 @@ print(connection.execute(stmt).fetchall())
 
 ### Steps:
 
-#### install pyspark
+#### Install pyspark
+* Run the following command in terminal to install pyspark
 
 ```
 pip install pyspark
@@ -207,7 +214,7 @@ pip install pyspark
 * Select the JDBC connection string and save  
 
 #### Now connect with data using **Pyspark**
-Run the following code to test the connection using pyspark
+* Run the following code to test the connection using pyspark
 
 ```python
 from pyspark.sql import SparkSession
